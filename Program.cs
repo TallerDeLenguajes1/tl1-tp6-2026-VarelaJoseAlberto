@@ -2,7 +2,7 @@
 {
     Console.Clear();
 
-    Console.WriteLine("--- Calculadora V2 ---");
+    Console.WriteLine("--- Calculadora V1.2 ---");
     Console.WriteLine("1 - Sumar");
     Console.WriteLine("2 - Restar");
     Console.WriteLine("3 - Multiplicar");
