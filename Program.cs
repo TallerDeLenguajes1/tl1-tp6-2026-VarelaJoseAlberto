@@ -1,51 +1,92 @@
-﻿while (true)
+﻿using System;
+using System.Text.RegularExpressions;
+
+class Program
 {
-    Console.Clear();
-
-    Console.WriteLine("--- MENU ---");
-    Console.WriteLine("1 - Ingresar numero");
-    Console.WriteLine("2 - Salir");
-    Console.Write("Opcion: ");
-
-    string? opcion = Console.ReadLine();
-    switch (opcion)
+    static void Main()
     {
-        case "1":
+        while (true)
+        {
+            Console.Clear();
 
-            Console.WriteLine("Ingrese un numero: ");
-            string? textoIngre = Console.ReadLine();
+            Console.WriteLine("=== EJERCICIO 5 - EXPRESIONES REGULARES ===");
+            Console.WriteLine("1 - Validar URL");
+            Console.WriteLine("2 - Validar Email");
+            Console.WriteLine("3 - Salir");
 
-            bool esNumero = int.TryParse(textoIngre, out int numero);
-            if (esNumero && numero > 0)
+            Console.Write("Opcion: ");
+            string? input = Console.ReadLine();
+
+            bool ok = int.TryParse(input, out int opcion);
+
+            if (!ok)
             {
-                string numeroInver = "";
+                Console.WriteLine("Error: debe ingresar un numero.");
+                Console.ReadKey();
+                continue;
+            }
 
-                for (int i = textoIngre!.Length - 1; i >= 0; i--)
+            switch (opcion)
+            {
+                case 1:
                 {
-                    numeroInver += textoIngre[i];
+                    Console.Write("Ingrese una URL: ");
+                    string? url = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(url))
+                    {
+                        Console.WriteLine("Error: la URL no puede estar vacia.");
+                        Console.ReadKey();
+                        break;
+                    }
+
+                    string pattern = @"^(https?:\/\/)?([\w\-]+\.)+[\w\-]{2,}(\/.*)?$";
+
+                    bool esValida = Regex.IsMatch(url, pattern);
+
+                    if (esValida)
+                        Console.WriteLine("URL valida.");
+                    else
+                        Console.WriteLine("URL NO valida.");
+
+                    Console.ReadKey();
+                    break;
                 }
 
-                Console.WriteLine($"numero invertido: {numeroInver}");
+                case 2:
+                {
+                    Console.Write("Ingrese un email: ");
+                    string? email = Console.ReadLine();
+
+                    if (string.IsNullOrWhiteSpace(email))
+                    {
+                        Console.WriteLine("Error: el email no puede estar vacio.");
+                        Console.ReadKey();
+                        break;
+                    }
+
+                    string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+
+                    bool esValido = Regex.IsMatch(email, pattern);
+
+                    if (esValido)
+                        Console.WriteLine("Email valido.");
+                    else
+                        Console.WriteLine("Email NO valido.");
+
+                    Console.ReadKey();
+                    break;
+                }
+
+                case 3:
+                    Console.WriteLine("Saliendo...");
+                    return;
+
+                default:
+                    Console.WriteLine("Opcion invalida.");
+                    Console.ReadKey();
+                    break;
             }
-            else
-            {
-                Console.WriteLine("Debe ingresar un numero mayor a 0");
-                Console.WriteLine("Se volvera al menu");
-            }
-
-            Console.WriteLine("\nPresione una tecla para continuar...");
-            Console.ReadKey();
-
-            break;
-
-        case "2":
-            Console.WriteLine("Saliendo del programa...");
-            return;
-
-        default:
-            Console.WriteLine("Opcion invalida");
-            Console.ReadKey();
-            break;
+        }
     }
-
 }
